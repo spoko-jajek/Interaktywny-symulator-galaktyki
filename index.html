@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GALAKTYKA — Symulator Wszechświata</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<div class="corner corner-tl"></div>
+<div class="corner corner-tr"></div>
+<div class="corner corner-bl"></div>
+<div class="corner corner-br"></div>
+
+<div id="hud">
+  <div class="hud-left">
+    <div class="hud-title">GALAKTYKA</div>
+    <div class="hud-subtitle">Symulator Wszechświata v1.0.0</div>
+    <div class="hud-stats">
+      <div class="stat-row"><span class="stat-label">GWIAZDY</span><span class="stat-val" id="s-stars">0</span><div class="stat-bar"><div class="stat-bar-fill" id="b-stars" style="width:0%"></div></div></div>
+      <div class="stat-row"><span class="stat-label">PLANETY</span><span class="stat-val" id="s-planets">0</span><div class="stat-bar"><div class="stat-bar-fill" id="b-planets" style="width:0%;background:var(--neon-green);box-shadow:0 0 6px var(--neon-green)"></div></div></div>
+      <div class="stat-row"><span class="stat-label">KOMETY</span><span class="stat-val" id="s-comets">0</span><div class="stat-bar"><div class="stat-bar-fill" id="b-comets" style="width:0%;background:var(--neon-gold);box-shadow:0 0 6px var(--neon-gold)"></div></div></div>
+      <div class="stat-row"><span class="stat-label">CZ.DZIURY</span><span class="stat-val" id="s-bh">0</span><div class="stat-bar"><div class="stat-bar-fill" id="b-bh" style="width:0%;background:#9b30ff;box-shadow:0 0 6px #9b30ff"></div></div></div>
+      <div class="stat-row"><span class="stat-label">CZĄSTKI</span><span class="stat-val" id="s-parts">0</span><div class="stat-bar"><div class="stat-bar-fill" id="b-parts" style="width:0%;background:var(--neon-pink);box-shadow:0 0 6px var(--neon-pink)"></div></div></div>
+      <div class="stat-row"><span class="stat-label">MASA UNIV</span><span class="stat-val" id="s-mass">0</span></div>
+    </div>
+  </div>
+  <div class="hud-right">
+    <div class="hud-mode" id="hud-mode" style="color:var(--neon-blue);border-color:var(--neon-blue)">⭐ GWIAZDA</div>
+    <div class="hud-coords" id="hud-coords">X: 0000<br>Y: 0000<br>FPS: 60</div>
+  </div>
+</div>
+
+<svg id="crosshair" width="40" height="40" style="left:-100px;top:-100px">
+  <circle cx="20" cy="20" r="14" fill="none" stroke="rgba(0,245,255,0.5)" stroke-width="1"/>
+  <circle cx="20" cy="20" r="3" fill="rgba(0,245,255,0.8)"/>
+  <line x1="20" y1="0" x2="20" y2="10" stroke="rgba(0,245,255,0.5)" stroke-width="1"/>
+  <line x1="20" y1="30" x2="20" y2="40" stroke="rgba(0,245,255,0.5)" stroke-width="1"/>
+  <line x1="0" y1="20" x2="10" y2="20" stroke="rgba(0,245,255,0.5)" stroke-width="1"/>
+  <line x1="30" y1="20" x2="40" y2="20" stroke="rgba(0,245,255,0.5)" stroke-width="1"/>
+</svg>
+
+<div id="notif"></div>
+
+<div id="toolbar">
+  <button class="tool-btn active" data-tool="star"><span class="tool-icon">⭐</span>Gwiazda</button>
+  <button class="tool-btn" data-tool="supernova"><span class="tool-icon">💥</span>Supernowa</button>
+  <button class="tool-btn" data-tool="blackhole"><span class="tool-icon">🌀</span>Cz. Dziura</button>
+  <button class="tool-btn" data-tool="planet"><span class="tool-icon">🪐</span>Planeta</button>
+  <button class="tool-btn" data-tool="comet"><span class="tool-icon">☄️</span>Kometa</button>
+  <button class="tool-btn" data-tool="nebula"><span class="tool-icon">🌌</span>Mgławica</button>
+  <button class="tool-btn" data-tool="clear"><span class="tool-icon">🗑️</span>Wyczyść</button>
+</div>
+</body>
+</html>
